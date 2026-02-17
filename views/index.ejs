@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="container mt-4">
+        <h3>Welcome <%= user.fullName %></h3>
+
+        <form action="/add-task" method="POST" class="mb-3">
+            <input name="title" class="form-control" placeholder="Nhap cong viec" />
+            <button class="btn btn-primary mt-2">Them</button>
+        </form>
+
+        <ul class="list-group">
+            <% tasks.forEach(task => { %>
+            <li class="list-group-item d-flex justify-content-between">
+                <div>
+                    <%= task.title %> <% if(task.isDone) { %>
+                    <span class="badge bg-success">Done</span>
+                    <% } %>
+                </div>
+                <div>
+                    <a href="/complete/<%= task._id %>" class="btn btn-success btn-sm">Complete</a>
+                    <a href="/delete/<%= task._id %>" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </li>
+            <% }) %>
+        </ul>
+
+        <div class="progress mt-4">
+            <div class="progress-bar" role="progressbar" style="width: <%= percent %>%">
+                <%= percent %>%
+            </div>
+        </div>
+    </body>
+</html>
